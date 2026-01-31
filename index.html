@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Terminal</title>
+<style>
+    body {
+        background-color: black;
+        color: #00ff00;
+        font-family: "Courier New", Courier, monospace;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .terminal {
+        width: 80%;
+        max-width: 600px;
+        border: 2px solid #00ff00;
+        padding: 20px;
+        box-shadow: 0 0 15px #00ff00;
+    }
+
+    input {
+        background: black;
+        color: #00ff00;
+        border: none;
+        border-bottom: 1px solid #00ff00;
+        outline: none;
+        font-family: inherit;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .blink {
+        animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="terminal" id="login">
+    <p>ENTER PASSWORD:</p><br>
+    (hint: what's your fav flowers?)<br><br><br>
+    <input type="password" id="passwordInput" autofocus>
+    <p id="error" style="color:#00aa00;"></p>
+</div>
+
+<div class="terminal hidden" id="content">
+    <p>ACCESS GRANTED</p>
+    <p>WELCOME, USER.</p>
+    <p>LOADING...</p>
+    <p class="blink">_</p>
+</div>
+
+<script>
+    const correctPassword = "pinkishorangeroses";
+
+    const input = document.getElementById("passwordInput");
+    const loginBox = document.getElementById("login");
+    const contentBox = document.getElementById("content");
+    const errorText = document.getElementById("error");
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            if (input.value === correctPassword) {
+                window.location.href = "mwahhh.html";
+                loginBox.classList.add("hidden");
+                contentBox.classList.remove("hidden");
+            } else {
+                errorText.textContent = "ACCESS DENIED";
+                input.value = "";
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
